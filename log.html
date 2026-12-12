@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -345,7 +345,7 @@
   <!-- ========================================== -->
   <div id="screen-landing" class="screen active">
     <div class="landing-hero">
-      <h1>🏋️ MNN Workout Log</h1>
+      <h1>🏋️ HMN-MNN Workout Log</h1>
       <p>The first workout log that tracks which muscles fired, which nerves drove them, and where compensations appeared — using <a href="press.html" style="color:var(--primary-light)">Muscular Neuro Notation</a>. Log in to save your data between visits, or try the demo instantly.</p>
       <div class="hero-btns">
         <button class="btn btn-primary btn-lg" onclick="showScreen('auth')">🔐 Log In / Sign Up</button>
@@ -370,7 +370,7 @@
       </div>
     </div>
     <div class="landing-note">
-      <strong style="color:var(--gray-light)">How it works:</strong> Your workout data is stored in your browser's localStorage, tied to your login. Each user gets their own private log. Clearing your browser data will erase it — use Export to save backups. <a href="press.html" style="color:var(--primary-light)">Learn more about MNN →</a>
+      <strong style="color:var(--gray-light)">How it works:</strong> Your workout data is stored in your browser's localStorage, tied to your login. Each user gets their own private log. Clearing your browser data will erase it — use Export to save backups. <a href="press.html" style="color:var(--primary-light)">Learn more about HMN-MNN →</a>
     </div>
   </div>
 
@@ -381,7 +381,7 @@
     <div class="auth-container">
       <a href="#" class="auth-back" onclick="showScreen('landing');return false">← Back</a>
       <div class="auth-header">
-        <h2>💪 MNN Workout Log</h2>
+        <h2>💪 HMN-MNN Workout Log</h2>
         <p>Log in to save your workouts</p>
       </div>
       <div class="auth-tabs">
@@ -632,7 +632,7 @@
           <!-- MNN Builder -->
           <div class="mnn-builder">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <h4 style="margin-bottom:0">MNN Notation Builder</h4>
+              <h4 style="margin-bottom:0">HMN-MNN Notation Builder</h4>
               <div class="display-toggle">
                 <span class="label" id="displayLabel">Compact</span>
                 <div class="toggle-switch" id="displayToggle" onclick="toggleDisplayMode()"></div>
@@ -772,7 +772,7 @@
       <!-- ---- TAB: REFERENCE ---- -->
       <div class="tab-content" id="tab-reference">
         <div class="card">
-          <h3>MNN Quick Reference</h3>
+          <h3>HMN-MNN Quick Reference</h3>
           <details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0">Muscle → Nerve → Spinal Roots (Full Map)</summary>
             <div id="refTable" style="margin-top:10px;font-size:.85rem;line-height:2.2;font-family:'Courier New',monospace;color:var(--gray-light)"></div>
           </details>
@@ -784,7 +784,7 @@
               <code style="color:var(--yellow)">8</code> Hard — could do 2 more<br>
               <code style="color:var(--primary-light)">9</code> Very hard — could do 1 more<br>
               <code style="color:var(--primary-light)">10</code> Max effort — nothing left<br><br>
-              <strong style="color:var(--white)">Why track it?</strong> Compensations usually appear at RPE 8+. Your sternal pec might fire correctly at RPE 7, but by RPE 9 the front delt takes over because the pec pathway is fatigued. Logging RPE alongside MNN notation shows <em>at what effort level</em> your form breaks.
+              <strong style="color:var(--white)">Why track it?</strong> Compensations usually appear at RPE 8+. Your sternal pec might fire correctly at RPE 7, but by RPE 9 the front delt takes over because the pec pathway is fatigued. Logging RPE alongside HMN-MNN notation shows <em>at what effort level</em> your form breaks.
             </div>
           </details>
           <details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0">Activation Levels</summary>
@@ -844,12 +844,12 @@
           </details>
           <details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0">🌐 Prior Art &amp; Related Standards</summary>
             <div style="margin-top:10px;font-size:.88rem;color:var(--gray-light);line-height:2">
-              MNN is a notation for <strong style="color:var(--white)">human movement</strong> — not just exercise. The same MNN string works across three domains: <strong style="color:var(--accent)">exercise &amp; rehab</strong>, <strong style="color:var(--accent)">virtual world avatars</strong>, and <strong style="color:var(--accent)">remote control / robotics</strong>. Write once, use everywhere.<br><br>
-              <strong style="color:var(--white)">Why doesn’t a unified notation already exist?</strong> Every field evolved independently — different decades, different problems, different vocabularies. The silos weren’t necessarily planned, but they’re real: your movement data doesn’t travel with you between the clinic, the lab, the gym, or the game engine. MNN breaks that cycle: plain text, no proprietary software, no license to read your own movement data.<br><br>
-              <strong style="color:var(--white)">ISB Joint Coordinate System</strong> (Wu et al., 2002/2005) — Biomechanics standard for joint rotations via Euler angles. Research convention, not a compact notation. MNN’s <code>[Pos:]</code> tag is ISB-compatible.<br><br>
+              HMN-MNN is a notation for <strong style="color:var(--white)">human movement</strong> — not just exercise. The same HMN-MNN string works across three domains: <strong style="color:var(--accent)">exercise &amp; rehab</strong>, <strong style="color:var(--accent)">virtual world avatars</strong>, and <strong style="color:var(--accent)">remote control / robotics</strong>. Write once, use everywhere.<br><br>
+              <strong style="color:var(--white)">Why doesn’t a unified notation already exist?</strong> Every field evolved independently — different decades, different problems, different vocabularies. The silos weren’t necessarily planned, but they’re real: your movement data doesn’t travel with you between the clinic, the lab, the gym, or the game engine. HMN-MNN breaks that cycle: plain text, no proprietary software, no license to read your own movement data.<br><br>
+              <strong style="color:var(--white)">ISB Joint Coordinate System</strong> (Wu et al., 2002/2005) — Biomechanics standard for joint rotations via Euler angles. Research convention, not a compact notation. HMN-MNN’s <code>[Pos:]</code> tag is ISB-compatible.<br><br>
               <strong style="color:var(--white)">C3D / BVH / OpenSim</strong> — Motion capture file formats. Binary sensor data, not human-authored. No muscle/nerve layer.<br><br>
-              <strong style="color:var(--white)">SENIAM / ISEK</strong> — EMG standards. Voltage waveforms (%MVC), no standardized muscle symbols, no nerve mapping. MNN’s <code>[Con:]</code> tag fills this gap.<br><br>
-              <strong style="color:var(--white)">ACSM FITT / NSCA</strong> — Exercise dose (sets×reps×load). Zero info on joint angles, nerve involvement, or compensation. MNN complements these.<br><br>
+              <strong style="color:var(--white)">SENIAM / ISEK</strong> — EMG standards. Voltage waveforms (%MVC), no standardized muscle symbols, no nerve mapping. HMN-MNN’s <code>[Con:]</code> tag fills this gap.<br><br>
+              <strong style="color:var(--white)">ACSM FITT / NSCA</strong> — Exercise dose (sets×reps×load). Zero info on joint angles, nerve involvement, or compensation. HMN-MNN complements these.<br><br>
               <strong style="color:var(--white)">Labanotation</strong> (Laban, 1920s) — Dance choreography notation. No concept of nerve firing, muscle contraction, or resistance vector.<br><br>
               <strong style="color:var(--accent)">Full spec:</strong> See <code>MNN_SPEC_v1.md</code> § 13 for complete prior art analysis with citations.<br>
               <strong style="color:var(--accent)">© 2026 AIUNITES LLC / BODWAVE</strong>
@@ -867,7 +867,7 @@
         <div class="card">
           <h3>About Storage</h3>
           <p style="color:var(--gray-light);font-size:.9rem;line-height:1.8">Your workout data is saved in your browser's localStorage under your login. Nothing is sent to any server. Data persists between visits but is tied to this browser. Use <strong>Export JSON</strong> to back up or transfer to another device. Clearing browser data will permanently delete your logs.</p>
-          <p style="color:var(--gray);font-size:.82rem;margin-top:8px">MNN notation © 2026 BodSpas / AIUNITES · <a href="press.html" style="color:var(--primary-light)">Press</a> · <a href="bodwave.html" style="color:var(--primary-light)">BodWave</a></p>
+          <p style="color:var(--gray);font-size:.82rem;margin-top:8px">HMN-MNN notation © 2026 BodSpas / AIUNITES · <a href="press.html" style="color:var(--primary-light)">Press</a> · <a href="bodwave.html" style="color:var(--primary-light)">BodWave</a></p>
         </div>
       </div>
 
@@ -909,7 +909,7 @@
           <p>Custom plan built around DDD (5 degenerate discs: cervical, thoracic, lumbar) + arthritis in shoulders, clavicles, and sternum. Every pec contraction pulls on arthritic bone at both ends. The goal: isolate pec heads through their separate nerve pathways, minimize joint compression, and get anti-rotation core work from unilateral movements.</p>
 
           <h4>🧠 The Five-Layer Equation</h4>
-          <p>Every set involves five variables. Standard logs track one (load). MNN tracks two (pathway + compensation). This plan adds the remaining three.</p>
+          <p>Every set involves five variables. Standard logs track one (load). HMN-MNN tracks two (pathway + compensation). This plan adds the remaining three.</p>
           <div class="layer-grid">
             <span class="layer-num">1. Nerve</span><span class="layer-txt">Is this pathway flared today? → <strong>Nerve Status Check-In</strong></span>
             <span class="layer-num">2. Muscle</span><span class="layer-txt">Is the target muscle the prime mover? → <strong>Compensation tracking</strong></span>
@@ -1086,7 +1086,7 @@
       </div>
 
     <footer class="app-footer">
-      © 2026 BodSpas / AIUNITES. MNN Workout Log v1.0<br>
+      © 2026 BodSpas / AIUNITES. HMN-MNN Workout Log v1.0<br>
       <a href="index.html">Home</a> | <a href="bodwave.html">BodWave</a> | <a href="press.html">Press</a><br>
       <a href="#" onclick="document.getElementById('legalModal').style.display='flex';return false">Privacy Policy</a> | <a href="#" onclick="document.getElementById('legalModal').style.display='flex';return false">Terms of Use</a><br>
       Part of the <a href="https://aiunites.github.io/aiunites-site/">AIUNITES</a> network
@@ -1101,13 +1101,13 @@
         </div>
         <div style="color:var(--gray-light);font-size:.88rem;line-height:1.8">
           <h3 style="color:var(--white);font-size:1rem;margin-bottom:8px">🔒 Privacy Policy</h3>
-          <p>BodSpas MNN Workout Log stores all data locally in your browser’s localStorage. <strong style="color:var(--white)">No data is sent to any server.</strong> No cookies, no analytics, no tracking. Your workout logs, account credentials, and nerve status data remain entirely on your device.</p>
+          <p>BodSpas HMN-MNN Workout Log stores all data locally in your browser’s localStorage. <strong style="color:var(--white)">No data is sent to any server.</strong> No cookies, no analytics, no tracking. Your workout logs, account credentials, and nerve status data remain entirely on your device.</p>
           <p style="margin-top:10px">If you clear your browser data, your logs are permanently deleted. Use the Export JSON feature to create backups. Imported data stays local.</p>
           <p style="margin-top:10px">The AIUNITES webring links to other sites in the network. Each site has its own privacy practices. Navigating to another site leaves this app’s scope.</p>
 
           <h3 style="color:var(--white);font-size:1rem;margin:20px 0 8px">📄 Terms of Use</h3>
           <p>This tool is for personal workout tracking. It is <strong style="color:var(--white)">not a medical device</strong> and does not provide medical advice, diagnosis, or treatment.</p>
-          <p style="margin-top:10px">MNN (Muscular Neuro Notation) maps muscles to nerves and spinal roots based on standard anatomy, simplified for practical gym use. The Nerve Status Check-In highlights muscles by root level for awareness. Neither feature is intended for clinical diagnosis.</p>
+          <p style="margin-top:10px">HMN-MNN (Muscular Neuro Notation) maps muscles to nerves and spinal roots based on standard anatomy, simplified for practical gym use. The Nerve Status Check-In highlights muscles by root level for awareness. Neither feature is intended for clinical diagnosis.</p>
           <p style="margin-top:10px">You are responsible for your own training decisions. BodSpas, AIUNITES, and the creators of this tool assume no liability for injury or adverse outcomes.</p>
           <p style="margin-top:10px;color:var(--gray)">Last updated: March 2026</p>
         </div>
