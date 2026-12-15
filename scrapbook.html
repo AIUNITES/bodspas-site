@@ -406,25 +406,7 @@
       <div class="gate-icon">🏋️</div>
       <h2>Members Only</h2>
       <p>Create a free account or log in to access the BodSpas Scrapbook.</p>
-      <div class="auth-tabs">
-        <button class="auth-tab active" onclick="switchTab('login')">Log In</button>
-        <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
-      </div>
-      <!-- Login Form -->
-      <div class="auth-form active" id="login-form">
-        <input type="email" id="login-email" placeholder="Email address" autocomplete="email">
-        <input type="password" id="login-password" placeholder="Password">
-        <button class="auth-submit" onclick="doLogin()">Log In</button>
-        <div class="auth-error" id="login-error"></div>
-      </div>
-      <!-- Signup Form -->
-      <div class="auth-form" id="signup-form">
-        <input type="text" id="signup-name" placeholder="Your name">
-        <input type="email" id="signup-email" placeholder="Email address" autocomplete="email">
-        <input type="password" id="signup-password" placeholder="Create password">
-        <button class="auth-submit" onclick="doSignup()">Create Account</button>
-        <div class="auth-error" id="signup-error"></div>
-      </div>
+      <div id="aiu-login"></div>
 
     </div>
   </div>
@@ -588,6 +570,7 @@
     </div>
   </footer>
 
+  <script src="js/aiu-login.js"></script>
   <script>
     // ── Auth Gate — unified with log.html (bodspas_mnn_* keys) ────
     const MNN_USERS_KEY   = 'bodspas_mnn_users';
@@ -611,12 +594,6 @@
         const users = getUsers();
         return users.find(u => u.username === sess.username) || null;
       } catch(e) { return null; }
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (tab==='login'?i===0:i===1)));
-      document.getElementById('login-form').classList.toggle('active', tab === 'login');
-      document.getElementById('signup-form').classList.toggle('active', tab === 'signup');
     }
 
     function showGallery(user) {
@@ -647,66 +624,23 @@
 
     function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
 
-    function doLogin() {
-      // Accept username OR email in the email field
-      const input = document.getElementById('login-email').value.trim().toLowerCase();
-      const pass  = document.getElementById('login-password').value;
-      const err   = document.getElementById('login-error');
-      err.textContent = '';
-      if (!input || !pass) { err.textContent = 'Please fill in all fields.'; return; }
-      const users = getUsers();
-      const user = users.find(u => (u.username === input || u.email === input) && u.password === pass);
-      if (!user) { err.textContent = 'Incorrect username or password.'; return; }
-      setCurrentUser(user);
-      showGallery(user);
-    }
-
-    function doSignup() {
-      const name  = document.getElementById('signup-name').value.trim();
-      const email = document.getElementById('signup-email').value.trim().toLowerCase();
-      const pass  = document.getElementById('signup-password').value;
-      const err   = document.getElementById('signup-error');
-      err.textContent = '';
-      if (!name || !email || !pass) { err.textContent = 'Please fill in all fields.'; return; }
-      if (pass.length < 4) { err.textContent = 'Password must be at least 4 characters.'; return; }
-      const users = getUsers();
-      const uname = email.includes('@') ? email.split('@')[0] : email;
-      if (users.find(u => u.username === uname || u.email === email)) { err.textContent = 'Account already exists.'; return; }
-      const user = { id: Date.now(), username: uname, name, email, password: pass, isDemo: false, created: new Date().toISOString() };
-      users.push(user);
-      saveUsers(users);
-      setCurrentUser(user);
-      showGallery(user);
-    }
-
-    function demoLogin() {
-      const users = getUsers();
-      let demo = users.find(u => u.username === 'demo');
-      if (!demo) {
-        demo = { id: 1, username: 'demo', name: 'Demo User', email: 'demo@bodspas.com', password: 'demo', isDemo: true, created: new Date().toISOString() };
-        users.push(demo);
-        saveUsers(users);
-      }
-      setCurrentUser(demo);
-      showGallery(demo);
-    }
+    const bodAdapter = {
+      usersKey: 'bodspas_mnn_users', nameField: 'name', all: getUsers,
+      save(rec) { const u = getUsers(), i = u.findIndex(x => x.username === rec.username); if (i < 0) u.push(rec); else u[i] = rec; saveUsers(u); },
+      create(d) { const rec = { id: Date.now(), username: d.username, name: d.name, email: d.email, isDemo: false, created: new Date().toISOString() }; this.save(rec); return rec; },
+      setCurrent(rec) { localStorage.setItem('bodspas_mnn_session', JSON.stringify({ userId: rec.id, username: rec.username })); },
+      hasWork: u => !!localStorage.getItem('bodspas_mnn_data_' + u.username)
+    };
+    AIULogin.mount(document.getElementById('aiu-login'), { site: 'BodSpas', adapter: bodAdapter, onDone: showGallery });
 
     function doLogout() {
       localStorage.removeItem(MNN_SESSION_KEY);
+      AIULogin.signOut();
       renderNav(null);
       document.getElementById('gallery-content').classList.remove('visible');
       document.getElementById('gallery-footer').style.display = 'none';
       document.getElementById('auth-gate').style.display = 'flex';
     }
-
-    // Seed default admin using MNN user format
-    (function() {
-      const users = getUsers();
-      if (!users.find(u => u.username === 'admin')) {
-        users.push({ id: Date.now(), username: 'admin', name: 'Admin', email: 'admin', password: 'admin123', isAdmin: true, isDemo: false, created: new Date().toISOString() });
-        saveUsers(users);
-      }
-    })();
 
     // Check on load — single auth system now, no bridge needed
     (function() {

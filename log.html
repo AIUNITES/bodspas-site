@@ -384,28 +384,9 @@
         <h2>💪 HMN-MNN Workout Log</h2>
         <p>Log in to save your workouts</p>
       </div>
-      <div class="auth-tabs">
-        <button class="auth-tab active" data-tab="login">Log In</button>
-        <button class="auth-tab" data-tab="signup">Sign Up</button>
-      </div>
-      <!-- Login -->
-      <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="Enter username" required></div>
-        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" required></div>
-        <div class="form-error" id="loginError"></div>
-        <button class="btn btn-primary btn-block" type="submit">Log In</button>
-      </form>
-      <!-- Signup -->
-      <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
-        <div class="form-group"><label>Display Name</label><input type="text" id="signupName" placeholder="Your name" required></div>
-        <div class="form-group"><label>Username</label><input type="text" id="signupUser" placeholder="Choose username" required></div>
-        <div class="form-group"><label>Password</label><input type="password" id="signupPass" placeholder="Min 4 characters" required minlength="4"></div>
-        <div class="form-error" id="signupError"></div>
-        <button class="btn btn-primary btn-block" type="submit">Create Account</button>
-      </form>
+      <div id="aiu-login"></div>
       <div class="auth-footer">
         <button class="btn btn-secondary btn-block" onclick="loginDemo()">👁️ Try Demo Instead</button>
-        <p>Data is stored locally in your browser cache.</p>
       </div>
     </div>
   </div>
@@ -1117,6 +1098,7 @@
 
   <div class="toast" id="toast"></div>
 
+<script src="js/aiu-login.js"></script>
 <script>
 // =============================================
 // DATA: Muscle → Nerve → Spinal Root map
@@ -1291,35 +1273,20 @@ function getUsers() {
 }
 function saveUsers(users) { localStorage.setItem(AUTH_KEY, JSON.stringify(users)); }
 
-function handleLogin(e) {
-  e.preventDefault();
-  const u = document.getElementById('loginUser').value.trim().toLowerCase();
-  const p = document.getElementById('loginPass').value;
-  const users = getUsers();
-  const found = users.find(x => x.username === u && x.password === p);
-  if (!found) { document.getElementById('loginError').textContent = 'Invalid username or password'; return; }
-  loginAs(found);
-}
-
-function handleSignup(e) {
-  e.preventDefault();
-  const name = document.getElementById('signupName').value.trim();
-  const u = document.getElementById('signupUser').value.trim().toLowerCase();
-  const p = document.getElementById('signupPass').value;
-  if (u.length < 2) { document.getElementById('signupError').textContent = 'Username too short'; return; }
-  const users = getUsers();
-  if (users.find(x => x.username === u)) { document.getElementById('signupError').textContent = 'Username already taken'; return; }
-  const user = { id: Date.now(), username: u, password: p, name, isDemo: false, created: new Date().toISOString() };
-  users.push(user);
-  saveUsers(users);
-  loginAs(user);
-}
+const bodAdapter = {
+  usersKey: 'bodspas_mnn_users', nameField: 'name', all: getUsers,
+  save(rec) { const u = getUsers(), i = u.findIndex(x => x.username === rec.username); if (i < 0) u.push(rec); else u[i] = rec; saveUsers(u); },
+  create(d) { const rec = { id: Date.now(), username: d.username, name: d.name, email: d.email, isDemo: false, created: new Date().toISOString() }; this.save(rec); return rec; },
+  setCurrent(rec) { localStorage.setItem('bodspas_mnn_session', JSON.stringify({ userId: rec.id, username: rec.username })); },
+  hasWork: u => !!localStorage.getItem('bodspas_mnn_data_' + u.username)
+};
+AIULogin.mount(document.getElementById('aiu-login'), { site: 'BodSpas', adapter: bodAdapter, onDone: loginAs });
 
 function loginDemo() {
   const users = getUsers();
   let demo = users.find(x => x.username === 'demo');
   if (!demo) {
-    demo = { id: 1, username: 'demo', password: 'demo', name: 'Demo User', isDemo: true, created: new Date().toISOString() };
+    demo = { id: 1, username: 'demo', name: 'Demo User', isDemo: true, created: new Date().toISOString() };
     users.push(demo);
     saveUsers(users);
   }
@@ -1339,6 +1306,7 @@ function loginAs(user) {
 function logout() {
   currentUser = null;
   localStorage.removeItem(SESSION_KEY);
+  AIULogin.signOut();
   showScreen('landing');
   renderNav();
   checkMyPlan();
@@ -1377,18 +1345,6 @@ function renderNav() {
     el.innerHTML = `<button class="btn btn-primary btn-sm" onclick="showScreen('auth')">Log In</button>`;
   }
 }
-
-// Auth tabs
-document.querySelectorAll('.auth-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById(tab.dataset.tab === 'login' ? 'loginForm' : 'signupForm').classList.add('active');
-    document.getElementById('loginError').textContent = '';
-    document.getElementById('signupError').textContent = '';
-  });
-});
 
 // Close dropdown on outside click
 document.addEventListener('click', e => {
@@ -2308,14 +2264,6 @@ function renderNotes() {
 // =============================================
 // INIT
 // =============================================
-// Seed default admin if no users exist yet
-(function() {
-  const users = getUsers();
-  if (!users.find(u => u.username === 'admin')) {
-    users.push({ id: 1, username: 'admin', password: 'admin123', name: 'Admin', isAdmin: true, isDemo: false, created: new Date().toISOString() });
-    saveUsers(users);
-  }
-})();
 loadDisplayMode();
 loadSyntaxVersion();
 buildChips();
